@@ -1,0 +1,18 @@
+stages: [test, deploy]
+tests:
+  stage: test
+  image: python:3.13-slim
+  tags: [docker]
+  script:
+    - pip install -r requirements.txt
+    - python -m unittest -v
+deploy:
+  stage: deploy
+  tags: [smart-home-deploy]
+  resource_group: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_COMMIT_REF_PROTECTED == "true"'
+      when: manual
+  script:
+    - test "$(hostname -s)" = "$DEPLOY_HOST"
+    - docker compose -p tg-yandex-smart-home-bot --env-file "$PRODUCTION_ENV" -f compose.yaml up -d --build
