@@ -1,0 +1,45 @@
+<img src="avatar.jpg" width="112" alt="Home Remote">
+
+# Home Remote for Yandex Smart Home
+
+[Open the hosted Telegram bot](https://t.me/YandexSmartHome_Bot) or run your own instance. This independent project uses the Yandex IoT API and Telegram buttons. No language model or AI service is required.
+
+## Connect a home
+
+1. Set up your devices and rooms in Home with Alice.
+2. Open a private chat, send `/start` and choose **Connect Yandex**.
+3. Open [Yandex device authorization](https://ya.ru/device), enter the code shown in your chat and grant access to the account that owns your home. Keep the code private. The home menu opens automatically.
+4. Choose **Rooms** and a device. Use 🟢 or ⚫ for power and ☆ to save favorites. Available controls depend on the capabilities reported by Yandex. Station phrases require a preconfigured Yandex scenario.
+5. Under **Scenes**, run a Yandex scenario or save current device settings. Review which devices are connected before restoring a whole-home snapshot. Under **Automations**, select a daily time or sensor change and the scene to run. Set your UTC offset in **Settings** (default UTC+3).
+6. Open **Sensors & history** to enable alerts per sensor, view the last 30 changes as a text chart, check battery and energy readings, or download up to 50,000 recent changes as CSV. Quiet hours default to 23–08. Polling is approximately once a minute. Short events and schedules during downtime can be missed. Do not rely on this bot for emergency notifications.
+
+Use `/help` for instructions, `/language` for English or Russian and `/start` to refresh a menu after 15 minutes.
+
+## Self-host
+
+Install Docker with Compose. Create a Telegram bot with [BotFather](https://t.me/BotFather). Register your own [Yandex OAuth app](https://oauth.yandex.ru/) with device code support and permissions `iot:view` and `iot:control`. Each instance needs its own Telegram token.
+
+```sh
+git clone https://github.com/IsaevDimka/tg-yandex-smart-home-bot.git
+cd tg-yandex-smart-home-bot
+umask 077
+cp .env.example .env
+openssl rand -base64 32 | tr '+/' '-_'
+openssl rand -hex 32
+```
+
+Set DATA_KEY to the first generated value and POSTGRES_PASSWORD to the second. Fill in TELEGRAM_BOT_TOKEN, YANDEX_CLIENT_ID and YANDEX_CLIENT_SECRET in .env. Keep a private backup of the key and database together. Losing the key makes existing records unreadable.
+
+```sh
+docker compose up -d --build
+docker compose logs --tail 20 bot
+docker compose run --rm --no-deps bot python -Bm unittest -v
+```
+
+Run one polling instance per token. No inbound ports are required. The optional branding.py script overwrites the Telegram profile. Customize it and avatar.jpg before running it.
+
+## Privacy
+
+The operator can access your home through the granted permissions. Use an instance you trust. Telegram IDs, sensor identifiers and timestamps are stored in PostgreSQL. OAuth tokens, account settings and readings are encrypted with Fernet. Redis holds temporary menu actions for up to 15 minutes. History expires after 30 days with hourly cleanup. Use `/delete` and confirm to remove your account, automations and history. Revoke the grant separately in Yandex ID. Telegram messages and downloaded exports are outside the bot database.
+
+MIT license. This project is independent of Yandex and Telegram.
