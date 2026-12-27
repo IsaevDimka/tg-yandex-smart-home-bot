@@ -1,0 +1,17 @@
+stages: [test, build]
+tests:
+  stage: test
+  image: python:3.13-slim
+  tags: [docker]
+  script:
+    - pip install -r requirements.txt
+    - python -m unittest -v
+build:
+  stage: build
+  tags: [smart-home-deploy]
+  resource_group: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_COMMIT_REF_PROTECTED == "true"'
+      when: manual
+  script:
+    - docker build -t "tg-yandex-smart-home-bot:$CI_COMMIT_SHORT_SHA" .

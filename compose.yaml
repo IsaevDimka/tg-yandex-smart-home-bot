@@ -1,0 +1,31 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 145m
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+  db:
+    image: postgres:17-alpine
+    command: postgres -c shared_buffers=24MB -c max_connections=20
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      retries: 15
+    restart: unless-stopped
+    mem_limit: 160m
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save "" --appendonly no --maxmemory 24mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+    mem_limit: 48m
+volumes:
+  data:
