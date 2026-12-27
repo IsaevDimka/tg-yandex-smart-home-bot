@@ -39,6 +39,18 @@ class Tests(unittest.IsolatedAsyncioTestCase):
                 bot.private({"chat": {"type": typ, "id": uid}}, {"id": 1}), want
             )
 
+    def test_power_labels(self):
+        for en, labels in [
+            (False, ["🟢 Включить", "⚫ Выключить"]),
+            (True, ["🟢 Turn on", "⚫ Turn off"]),
+        ]:
+            buttons = list(controls(lamp, en=en))[:2]
+            self.assertEqual([label for label, _ in buttons], labels)
+            self.assertEqual(
+                [a["state"] for _, a in buttons],
+                [dict(instance="on", value=True), dict(instance="on", value=False)],
+            )
+
     def test_control(self):
         actions = list(controls(lamp))
         self.assertFalse(actions[1][1]["state"]["value"])

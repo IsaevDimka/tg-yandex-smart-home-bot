@@ -25,7 +25,7 @@ def readings(info):
                 )
 
 
-def controls(d):
+def controls(d, *, en=False):
     for cap in d.get("capabilities") or []:
         t = cap["type"]
         kind = t.split(".")[-1]
@@ -34,9 +34,11 @@ def controls(d):
         i = p.get("instance") or st.get("instance", "on")
         values = []
         if kind in ("on_off", "toggle"):
+            on, off = ("Turn on", "Turn off") if en else ("Включить", "Выключить")
+            suffix = "" if kind == "on_off" else f" · {i}"
             values = [
-                (i + " " + icon, i, v)
-                for icon, v in [("🟢", True), ("⚫", False)]
+                (label + suffix, i, v)
+                for label, v in [(f"🟢 {on}", True), (f"⚫ {off}", False)]
                 if v or not p.get("split", False)
             ]
         elif kind == "mode":
