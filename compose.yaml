@@ -1,7 +1,7 @@
 services:
   bot:
     build: .
-    env_file: ${PRODUCTION_ENV:-.env}
+    env_file: .env
     restart: unless-stopped
     mem_limit: 145m
     depends_on:
