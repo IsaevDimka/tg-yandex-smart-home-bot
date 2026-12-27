@@ -395,12 +395,16 @@ class User:
                 back,
             )
             add("🔄 " + tr("Обновить", "Refresh"), *args)
-            for label, action in controls(d):
+            for label, action in controls(d, en=s.get("en", False)):
                 add(label, "action", i, action, back)
             lines = [d["name"], d.get("state", "")]
             for c in (d.get("capabilities") or []) + (d.get("properties") or []):
                 v = c.get("state") or {}
-                if "value" in v:
+                if v.get("instance") == "on" and isinstance(v.get("value"), bool):
+                    lines.append(
+                        tr("Включено", "On") if v["value"] else tr("Выключено", "Off")
+                    )
+                elif "value" in v:
                     lines.append(f"{v['instance']} · {v['value']}")
             return await show("\n".join(lines), back, page)
         if a == "snapshot":
