@@ -6,6 +6,10 @@
 
 [Open the hosted Telegram bot](https://t.me/YandexSmartHome_Bot) or run your own instance. This independent project uses the Yandex IoT API and Telegram buttons. No language model or AI service is required.
 
+<img src="dashboard.png" width="320" alt="Example home summary"> <img src="light.png" width="320" alt="Example light controls">
+
+*Menu previews rendered from the bot with test data. Telegram styling varies by client.*
+
 ## Connect a home
 
 1. Set up your devices and rooms in Home with Alice.
