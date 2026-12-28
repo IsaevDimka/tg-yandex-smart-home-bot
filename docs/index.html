@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульт — Умный дом Яндекса в Telegram</title>
+<meta name="description" content="Управляйте светом, устройствами и сценариями через Telegram. Бесплатный независимый проект с открытым кодом.">
+<link rel="icon" href="avatar.jpg"><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="./"><img src="avatar.jpg" width="44" height="44" alt="">Пульт</a><nav><a href="#start">Как подключить</a><a href="https://github.com/IsaevDimka/tg-yandex-smart-home-bot">GitHub ↗</a></nav></header>
+<main><section><article><h1>Свет в доме.<br>Пульт <em>в чате.</em></h1>
+<p>Управляйте умным домом Яндекса в Telegram. Включайте свет, запускайте сценарии и следите за датчиками.</p>
+<a class="cta" href="https://t.me/YandexSmartHome_Bot"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="M1 11 22 2 18 22 10 16 17 7 7 14Z"/></svg>Открыть в Telegram</a>
+<small>Бесплатно · Русский и английский</small></article>
+<figure><svg id="room" viewBox="0 0 540 510" role="img" aria-label="Гостиная с подвесным светильником и диваном">
+<defs><radialGradient id="glow"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffc465" stop-opacity="0"/></radialGradient><clipPath id="window"><rect x="304" y="78" width="165" height="207" rx="82"/></clipPath></defs>
+<rect width="540" height="510" fill="#392f72"/><g clip-path="url(#window)"><rect x="300" width="180" height="300" fill="#15163e"/><circle cx="404" cy="127" r="26" fill="#ffe5ae"/><circle cx="394" cy="116" r="26" fill="#15163e"/><path fill="#6251ae" d="M300 180h54v32h29v-38h40v42h57v80H300z"/><path stroke="#ffe0a6" stroke-dasharray="9 10" stroke-width="8" d="M310 232h157M324 251h114M310 199h39"/><path stroke="#392f72" stroke-width="8" d="M386 60v230M299 196h190"/></g>
+<path stroke="#18173b" stroke-width="5" d="M145 0v118"/>
+<path fill="#201c51" d="M0 370h540v140H0z"/>
+<g class="lit"><ellipse cx="145" cy="246" rx="270" ry="283" fill="url(#glow)"/><path fill="#ffe29a" opacity=".23" d="M73 151h144l111 219H0V303z"/><circle cx="145" cy="149" r="26" fill="#fff9d1"/></g>
+<path d="M62 152a83 63 0 0 1 166 0" fill="#fc895d"/><rect x="58" y="147" width="174" height="10" rx="5" fill="#ffbc7f"/>
+<ellipse cx="270" cy="390" rx="219" ry="34" fill="#15163e"/>
+<path stroke="#ef9a6d" stroke-width="11" d="M199 361l-9 37M434 361l9 37"/>
+<rect x="179" y="251" width="276" height="108" rx="32" fill="#957bff"/><path stroke="#6951d1" stroke-width="4" d="M315 254v65"/>
+<rect x="208" y="270" width="70" height="64" rx="16" transform="rotate(-13 243 302)" fill="#ffbc7f"/>
+<rect x="163" y="319" width="310" height="59" rx="23" fill="#694bc5"/><rect x="185" y="313" width="262" height="33" rx="15" fill="#b9a2ff"/>
+<g fill="#8061eb"><rect x="150" y="292" width="52" height="86" rx="22"/><rect x="431" y="292" width="52" height="86" rx="22"/></g>
+<path fill="#65c7ae" d="M93 338Q13 317 32 265Q90 270 93 338Q62 253 99 225Q129 263 93 338Q100 266 142 267Q154 309 93 338"/><path fill="#ec805e" d="M55 327h77l-12 61H67z"/>
+<rect class="shade" width="540" height="510" fill="#15163e" opacity=".34"/></svg>
+<button aria-pressed="true" aria-controls="room"><span>⏻</span> <b>Выключить свет</b></button><figcaption>Демо · Гостиная</figcaption></figure></section>
+<div id="start"><h2>Подключите свой дом</h2><ol><li>Добавьте устройства в приложение «Дом с Алисой».</li><li>Откройте <a href="https://t.me/YandexSmartHome_Bot">бота</a> и нажмите «Подключить Яндекс».</li><li>Введите код на сайте Яндекса. Вернитесь в чат и выберите комнату.</li></ol></div>
+<details><summary>Какие данные хранит бот?</summary><p>Бот получает доступ к управлению домом. Токены и показания зашифрованы. История хранится 30 дней, дневные сводки по вашему выбору — до года. Команда /delete удаляет данные из рабочей базы. Отозвать доступ можно в Яндекс ID.</p></details>
+<details><summary>Можно запустить на своём сервере?</summary><p>Да. Код доступен по лицензии MIT. Откройте <a href="https://github.com/IsaevDimka/tg-yandex-smart-home-bot#self-host">инструкцию для Docker Compose</a>.</p></details></main>
+<footer>Независимый проект · Не является сервисом Яндекса <a href="https://github.com/IsaevDimka/tg-yandex-smart-home-bot/issues">Обратная связь ↗</a></footer>
+<script>
+const button=document.querySelector('button')
+button.onclick=()=>{
+const off=document.querySelector('figure').classList.toggle('off')
+button.setAttribute('aria-pressed',String(!off))
+button.querySelector('b').textContent=off?'Включить свет':'Выключить свет'
+}
+</script></html>

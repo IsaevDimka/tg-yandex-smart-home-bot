@@ -4,6 +4,11 @@ services:
     env_file: .env
     restart: unless-stopped
     mem_limit: 145m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import redis; assert all(redis.Redis(host='redis').mget('poll','watchdog'))"]
+      interval: 30s
+      start_period: 60s
+      retries: 3
     depends_on:
       db:
         condition: service_healthy
